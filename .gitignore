@@ -1,0 +1,10 @@
+# System & OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor & Temp directories
+.vscode/
+.idea/
+tmp/
+.vercel

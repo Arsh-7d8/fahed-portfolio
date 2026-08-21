@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fahed Shafi — Video Editor & Motion Storyteller. Commercials, music videos, brand reels & narrative editing.">
+  <title>FAHED SHAFI — Video Editor & Motion Storyteller</title>
+  
+
+  <!-- Editorial Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="editorial-body">
+
+  <!-- Interactive Permanent Color Reveal Canvas Layer -->
+  <canvas id="revealCanvas" class="reveal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Viewport Layout Shell -->
+  <div class="site-wrapper">
+    
+    <!-- Top Editorial Header Bar (Symmetrical Layout) -->
+    <header class="top-bar" role="banner">
+      <!-- Left: FAHED SHAFI (1.6rem Bold Brand Mark) -->
+      <div class="bar-col brand-col">
+        <a href="#" class="brand-link" id="brandHomeBtn" aria-label="Fahed Shafi — Home">FAHED SHAFI</a>
+      </div>
+
+      <!-- Center: Symmetrically Placed Live Clock -->
+      <div class="bar-col clock-col" aria-live="polite" aria-atomic="true">
+        <span class="live-clock" id="liveClock">Loading clock...</span>
+      </div>
+
+      <!-- Right: Clean Flat Bracket Navigation Links -->
+      <div class="bar-col nav-col">
+        <nav class="nav-bracket-group" aria-label="Primary Navigation">
+          <button type="button" class="nav-bracket-btn" data-tab="work" id="openWorkBtn" aria-haspopup="dialog" aria-expanded="false">[ WORK GALLERY ]</button>
+          <button type="button" class="nav-bracket-btn" data-tab="about" id="openAboutBtn" aria-haspopup="dialog" aria-expanded="false">[ ABOUT ]</button>
+          <button type="button" class="nav-bracket-btn" data-tab="contact" id="openContactBtn" aria-haspopup="dialog" aria-expanded="false">[ CONTACT ]</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Center Stage: ORIGINAL HOME PAGE (Single 75% Framed Smoky Portrait) -->
+    <main class="center-stage" id="mainHomeStage" role="main">
+      
+      <!-- Left Side Margin Counter -->
+      <aside class="stage-sidebar-left" aria-hidden="true">
+        <span class="counter-total">024</span>
+        <span class="counter-current">001</span>
+      </aside>
+
+      <!-- Centered Framed High-Res Smoky Image (Exact Photo Fit) -->
+      <section class="framed-media-box" id="framedMedia" aria-label="Featured Showcase">
+        <img src="assets/hero_portrait_color.jpg" alt="Fahed Shafi — Signature Edit Portrait" class="editorial-hero-image" id="heroImage">
+      </section>
+
+      <!-- Right Side Margin Details -->
+      <aside class="stage-sidebar-right" aria-hidden="true">
+        <span class="aspect-badge">14:9 RAW</span>
+      </aside>
+
+    </main>
+
+    <!-- Bottom Editorial Footer Bar -->
+    <footer class="bottom-bar" role="contentinfo">
+      <div class="bar-col info-col-left">
+        <span class="role-title">Video Editor & Motion Storyteller</span>
+      </div>
+      <div class="bar-col info-col-center" aria-hidden="true"></div>
+      <div class="bar-col info-col-right">
+        <a href="mailto:fahedshafi.ae@gmail.com" class="footer-email-link" aria-label="Email Fahed Shafi">fahedshafi.ae@gmail.com</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- [ WORK GALLERY ] Modal / Fullscreen 3D Stage -->
+  <div class="work-gallery-overlay" id="workModal" role="dialog" aria-modal="true" aria-labelledby="workModalTitle">
+    <div class="work-gallery-shell">
+      
+      <!-- Work Gallery Top Bar (Clean Minimal Architecture) -->
+      <header class="work-gallery-topbar">
+        <!-- Top Left: FAHED SHAFI Brand Mark -->
+        <div class="work-top-left">
+          <span class="work-brand-mark">FAHED SHAFI</span>
+        </div>
+
+        <!-- Top Center: Gallery Title -->
+        <div class="work-title-center">
+          <span class="work-gallery-kicker" id="workModalTitle">WORK GALLERY — SELECTED CUTS (12)</span>
+        </div>
+
+        <!-- Top Right: Audio Toggle (Mobile) & Close Button -->
+        <div class="work-top-right">
+          <button type="button" class="work-audio-btn" id="workAudioBtn" aria-label="Toggle Audio">[ AUDIO: OFF ]</button>
+          <button type="button" class="work-close-btn" id="closeWorkBtn" aria-label="Close Work Gallery">[ CLOSE ✕ ]</button>
+        </div>
+      </header>
+
+      <!-- 3D Three.js WebGL Canvas Stage -->
+      <div class="unveil-three-viewport" id="threeViewport" role="region" aria-label="Interactive 3D Video Carousel">
+        <canvas id="unveilCanvas" aria-label="3D Video Carousel Stage"></canvas>
+      </div>
+
+      <!-- Work Gallery Bottom Footer Bar (Clean Minimal Architecture) -->
+      <footer class="work-gallery-footer">
+        <div class="work-footer-counter" aria-label="Gallery Position">
+          <span class="work-counter-current" id="counterCurrent">001</span>
+          <span class="work-counter-divider" aria-hidden="true">/</span>
+          <span class="work-counter-total" id="counterTotal">012</span>
+        </div>
+
+        <div class="work-footer-center">
+          <span class="work-footer-title" id="workFooterTitle">BEFORE / AFTER DEVANSHI</span>
+          <span class="work-footer-subtitle" id="workFooterSpecs">9:16 VERTICAL • COLOR & RETOUCH</span>
+        </div>
+
+        <div class="work-footer-controls" role="group" aria-label="Carousel Navigation Controls">
+          <button type="button" class="unveil-nav-btn" id="deckPrevBtn" aria-label="Previous Project" title="Previous Project"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+          <span class="unveil-spec-badge" id="deckAspectBadge">9:16 SHORTS</span>
+          <button type="button" class="unveil-nav-btn" id="deckNextBtn" aria-label="Next Project" title="Next Project"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- [ ABOUT ] Modal / Haute-Editorial Drawer -->
+  <div class="editorial-overlay" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutHeading">
+    <article class="editorial-drawer-card about-drawer-card">
+      
+      <!-- Top Meta Bar -->
+      <div class="drawer-header-bar">
+        <span class="drawer-meta-tag">[ INDEX // 001 ] — ABOUT & EDITORIAL PHILOSOPHY</span>
+        <button type="button" class="overlay-close-btn" id="closeAboutBtn" aria-label="Close About Modal">[ CLOSE ✕ ]</button>
+      </div>
+      
+      <div class="about-grid">
+        <!-- Left: Editorial Portrait & Technical Frame Tag -->
+        <div class="about-portrait-col">
+          <figure class="portrait-frame">
+            <img src="assets/fahed_about_portrait.png" alt="Fahed Shafi Portrait" class="portrait-img">
+          </figure>
+          <div class="portrait-caption-tag" aria-hidden="true">
+            <span class="cap-mono">FAHED SHAFI</span>
+            <span class="cap-role">POST-PRODUCTION</span>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Typography, Manifesto & Spec Matrix -->
+        <div class="about-content-col">
+          <div class="about-hero-header">
+            <span class="about-discipline-tag">DIRECTOR OF POST // MOTION NARRATIVE</span>
+            <h2 class="about-name" id="aboutHeading">FAHED SHAFI</h2>
+            <span class="about-role">Video Editor & Kinetic Motion Storyteller</span>
+          </div>
+
+          <div class="about-statement-block">
+            <p class="statement-lead">
+              “Good editing isn’t about adding more — it’s about knowing what deserves to stay.”
+            </p>
+            <p class="statement-body">
+              I combine pacing, surgical sound design, rhythmic kinetic motion, and visual storytelling to turn raw footage into content that feels intentional and hits with purpose. Whether it’s a high-impact 20-second kinetic reel or a multi-part cinematic campaign, I focus on making every cut count and letting the edit speak for itself.
+            </p>
+          </div>
+
+          <div class="about-spec-matrix">
+            <div class="spec-cell">
+              <span class="spec-cell-kicker">DISCIPLINE</span>
+              <span class="spec-cell-data">Commercial • Narrative • Kinetic Reels</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell-kicker">TOOLKIT</span>
+              <span class="spec-cell-data">Premiere Pro • After Effects</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-cell-kicker">EXPERIENCE</span>
+              <span class="spec-cell-data">2 Years</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- [ CONTACT ] Modal -->
+  <div class="editorial-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactHeading">
+    <article class="editorial-drawer-card contact-card">
+      <button type="button" class="overlay-close-btn" id="closeContactBtn" aria-label="Close Contact Modal">[ CLOSE ✕ ]</button>
+      
+      <span class="drawer-kicker">CONTACT</span>
+      <h2 class="contact-title" id="contactHeading">FAHED SHAFI</h2>
+      
+      <p class="contact-lead">
+        Available for Commercials, Music Videos, Brand Reels & Narrative Editing.
+      </p>
+
+      <div class="contact-links-list">
+        <a href="https://wa.me/916006405281" target="_blank" rel="noopener noreferrer" class="contact-row" aria-label="WhatsApp chat link">
+          <span class="c-type"><i class="fa-brands fa-whatsapp contact-icon" aria-hidden="true"></i> WHATSAPP</span>
+          <span class="c-val">+91 6006405281 ↗</span>
+        </a>
+        <a href="https://discord.com/users/1398660886251700224" target="_blank" rel="noopener noreferrer" class="contact-row" aria-label="Discord profile link">
+          <span class="c-type"><i class="fa-brands fa-discord contact-icon" aria-hidden="true"></i> DISCORD</span>
+          <span class="c-val">fahed.aep <span class="c-sub">((A) 干卂卄乇D)</span> ↗</span>
+        </a>
+        <div class="contact-row">
+          <span class="c-type"><i class="fa-solid fa-layer-group contact-icon" aria-hidden="true"></i> SOFTWARE</span>
+          <span class="c-val">After Effects • Premiere Pro</span>
+        </div>
+        <div class="contact-row">
+          <span class="c-type"><i class="fa-solid fa-timeline contact-icon" aria-hidden="true"></i> EXPERIENCE</span>
+          <span class="c-val">2 Years</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Three.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Script Engine -->
+  <script src="script.js"></script>
+</body>
+</html>
